@@ -3,15 +3,24 @@
         <title>
             capireg
         </title>
+        <link rel="stylesheet" href="{{url_for('static',filename='register.css')}}">
     </head>
     <body>
-        <form action="">
-            <input type="text" placeholder="введите логин">
-            <input type="password" placeholder="введите пороль">
-            <input type="password" placeholder="подтвердите пороль">
+        <form action="/register" method="POST">
+            <input type="text" placeholder="введите логин" name="login">
+            <input type="password" placeholder="введите пороль" name="password1">
+            <input type="password" placeholder="подтвердите пороль" name="password2">
             <button>
                 зарегистрироваться
             </button>
+            <a href="/login">
+                есть аккаунт?
+            </a>
         </form>
+        {%if eror%}
+        <h3>
+            {{eror}}
+        </h3>
+        {%endif%}
     </body>
 </html>
